@@ -1,0 +1,565 @@
+{
+  "total_bruto": 1427,
+  "descartados_sigilo_nao_res": 31,
+  "total_valido": 1396,
+  "municipios_total": 27,
+  "celulas_x_imputadas": 5777,
+  "ouro_preto_bruto": 201,
+  "ouro_preto_valido": 196,
+  "ouro_preto_populacao": 74671,
+  "splits": {
+    "train": 976,
+    "val": 210,
+    "test": 210
+  },
+  "class_dist_global": {
+    "R1": 439,
+    "R2": 626,
+    "R3": 331
+  },
+  "class_dist_op_real": {
+    "R1": 52,
+    "R2": 113,
+    "R3": 31
+  },
+  "class_dist_op_pred": {
+    "R1": 59,
+    "R2": 106,
+    "R3": 31
+  },
+  "class_weights": {
+    "0": 1.0597176981541803,
+    "1": 0.7427701674277016,
+    "2": 1.4083694083694083
+  },
+  "eda_stats": [
+    {
+      "Variável": "Renda per capita (R$)",
+      "Média": 940.04,
+      "Desvio Padrão": 1292.03,
+      "Mediana": 780.21,
+      "Mín": 196.43,
+      "Máx": 45726.52,
+      "Assimetria": 30.03,
+      "Outliers (n)": 69,
+      "Outliers (%)": 4.94
+    },
+    {
+      "Variável": "Sem água de rede (%)",
+      "Média": 27.69,
+      "Desvio Padrão": 39.51,
+      "Mediana": 1.94,
+      "Mín": 0.0,
+      "Máx": 100.0,
+      "Assimetria": 1.0,
+      "Outliers (n)": 0,
+      "Outliers (%)": 0.0
+    },
+    {
+      "Variável": "Sem esgoto adequado (%)",
+      "Média": 29.71,
+      "Desvio Padrão": 36.51,
+      "Mediana": 9.11,
+      "Mín": 0.0,
+      "Máx": 100.0,
+      "Assimetria": 0.9,
+      "Outliers (n)": 0,
+      "Outliers (%)": 0.0
+    },
+    {
+      "Variável": "Sem coleta de lixo (%)",
+      "Média": 12.67,
+      "Desvio Padrão": 25.14,
+      "Mediana": 0.29,
+      "Mín": 0.0,
+      "Máx": 100.0,
+      "Assimetria": 2.08,
+      "Outliers (n)": 266,
+      "Outliers (%)": 19.05
+    },
+    {
+      "Variável": "Analfabetismo 15+ (%)",
+      "Média": 5.57,
+      "Desvio Padrão": 5.12,
+      "Mediana": 4.14,
+      "Mín": 0.0,
+      "Máx": 47.62,
+      "Assimetria": 2.02,
+      "Outliers (n)": 89,
+      "Outliers (%)": 6.38
+    },
+    {
+      "Variável": "Razão dependência (%)",
+      "Média": 58.81,
+      "Desvio Padrão": 13.32,
+      "Mediana": 56.63,
+      "Mín": 24.0,
+      "Máx": 158.33,
+      "Assimetria": 1.5,
+      "Outliers (n)": 58,
+      "Outliers (%)": 4.15
+    },
+    {
+      "Variável": "Chefia fem. monom. (%)",
+      "Média": 13.44,
+      "Desvio Padrão": 5.54,
+      "Mediana": 13.85,
+      "Mín": 0.0,
+      "Máx": 43.69,
+      "Assimetria": -0.03,
+      "Outliers (n)": 7,
+      "Outliers (%)": 0.5
+    },
+    {
+      "Variável": "Moradores/domicílio",
+      "Média": 2.79,
+      "Desvio Padrão": 0.29,
+      "Mediana": 2.8,
+      "Mín": 1.3,
+      "Máx": 5.1,
+      "Assimetria": 0.23,
+      "Outliers (n)": 14,
+      "Outliers (%)": 1.0
+    }
+  ],
+  "correlacoes_escore": {
+    "renda_per_capita": -0.2737,
+    "pct_sem_agua_rede": 0.6694,
+    "pct_sem_esgoto_adeq": 0.7314,
+    "pct_sem_coleta_lixo": 0.6119,
+    "taxa_analfabetismo_15m": 0.7128,
+    "razao_dependencia": 0.1998,
+    "pct_chefia_fem_monomarental": -0.0189,
+    "media_moradores_dom": 0.2471
+  },
+  "val_comparison": [
+    {
+      "Modelo": "Dummy (Classe Majoritária)",
+      "Acurácia": 0.44761904761904764,
+      "Macro F1": 0.20614035087719298,
+      "Recall R3": 0.0,
+      "CM": [
+        [
+          0,
+          66,
+          0
+        ],
+        [
+          0,
+          94,
+          0
+        ],
+        [
+          0,
+          50,
+          0
+        ]
+      ]
+    },
+    {
+      "Modelo": "Regressão Logística (Baseline)",
+      "Acurácia": 0.8238095238095238,
+      "Macro F1": 0.8268251314306946,
+      "Recall R3": 0.84,
+      "CM": [
+        [
+          55,
+          11,
+          0
+        ],
+        [
+          8,
+          76,
+          10
+        ],
+        [
+          0,
+          8,
+          42
+        ]
+      ]
+    },
+    {
+      "Modelo": "MLP-A (Simples 32)",
+      "Acurácia": 0.8047619047619048,
+      "Macro F1": 0.8063978515727221,
+      "Recall R3": 0.78,
+      "CM": [
+        [
+          54,
+          12,
+          0
+        ],
+        [
+          8,
+          76,
+          10
+        ],
+        [
+          0,
+          11,
+          39
+        ]
+      ],
+      "Parâmetros": 387,
+      "Épocas": 81,
+      "Val Loss Mín": 0.39858394861221313
+    },
+    {
+      "Modelo": "MLP-B (Proposta 64-32 + CW)",
+      "Acurácia": 0.8,
+      "Macro F1": 0.8013777267508612,
+      "Recall R3": 0.8,
+      "CM": [
+        [
+          58,
+          8,
+          0
+        ],
+        [
+          10,
+          70,
+          14
+        ],
+        [
+          0,
+          10,
+          40
+        ]
+      ],
+      "Parâmetros": 3139,
+      "Épocas": 42,
+      "Val Loss Mín": 0.4393617808818817
+    },
+    {
+      "Modelo": "MLP-C (Profunda 128-64-32 + L2)",
+      "Acurácia": 0.780952380952381,
+      "Macro F1": 0.7833979745744452,
+      "Recall R3": 0.78,
+      "CM": [
+        [
+          57,
+          9,
+          0
+        ],
+        [
+          13,
+          68,
+          13
+        ],
+        [
+          0,
+          11,
+          39
+        ]
+      ],
+      "Parâmetros": 12483,
+      "Épocas": 55,
+      "Val Loss Mín": 0.4524873197078705
+    },
+    {
+      "Modelo": "MLP-D (Proposta 64-32 + SMOTE)",
+      "Acurácia": 0.8047619047619048,
+      "Macro F1": 0.8081016250895924,
+      "Recall R3": 0.88,
+      "CM": [
+        [
+          57,
+          9,
+          0
+        ],
+        [
+          8,
+          68,
+          18
+        ],
+        [
+          0,
+          6,
+          44
+        ]
+      ],
+      "Parâmetros": 3139,
+      "Épocas": 36,
+      "Val Loss Mín": 0.46808454394340515
+    }
+  ],
+  "best_mlp_name": "MLP-D (Proposta 64-32 + SMOTE)",
+  "best_epoch": 16,
+  "test_eval_loss": 0.3921,
+  "test_eval_acc": 0.8381,
+  "test_metrics": {
+    "Modelo": "MLP-D (Proposta 64-32 + SMOTE) (TESTE)",
+    "Acurácia": 0.8380952380952381,
+    "Macro F1": 0.8410934744268078,
+    "Recall R3": 0.88,
+    "CM": [
+      [
+        59,
+        7,
+        0
+      ],
+      [
+        10,
+        73,
+        11
+      ],
+      [
+        0,
+        6,
+        44
+      ]
+    ]
+  },
+  "test_report": {
+    "R1": {
+      "precision": 0.855072463768116,
+      "recall": 0.8939393939393939,
+      "f1-score": 0.8740740740740741,
+      "support": 66.0
+    },
+    "R2": {
+      "precision": 0.8488372093023255,
+      "recall": 0.776595744680851,
+      "f1-score": 0.8111111111111111,
+      "support": 94.0
+    },
+    "R3": {
+      "precision": 0.8,
+      "recall": 0.88,
+      "f1-score": 0.8380952380952381,
+      "support": 50.0
+    },
+    "accuracy": 0.8380952380952381,
+    "macro avg": {
+      "precision": 0.8346365576901471,
+      "recall": 0.8501783795400817,
+      "f1-score": 0.8410934744268078,
+      "support": 210.0
+    },
+    "weighted avg": {
+      "precision": 0.8391689537291155,
+      "recall": 0.8380952380952381,
+      "f1-score": 0.8373242630385488,
+      "support": 210.0
+    }
+  },
+  "lr_test_metrics": {
+    "Modelo": "Regressão Logística (TESTE)",
+    "Acurácia": 0.8666666666666667,
+    "Macro F1": 0.8689893594084096,
+    "Recall R3": 0.9,
+    "CM": [
+      [
+        60,
+        6,
+        0
+      ],
+      [
+        9,
+        77,
+        8
+      ],
+      [
+        1,
+        4,
+        45
+      ]
+    ]
+  },
+  "spatial_op_metrics": {
+    "Modelo": "MLP Validação Espacial (Ouro Preto)",
+    "Acurácia": 0.8418367346938775,
+    "Macro F1": 0.8312426434388431,
+    "Recall R3": 0.8064516129032258,
+    "CM": [
+      [
+        46,
+        6,
+        0
+      ],
+      [
+        13,
+        94,
+        6
+      ],
+      [
+        0,
+        6,
+        25
+      ]
+    ]
+  },
+  "spatial_op_report": {
+    "R1": {
+      "precision": 0.7796610169491526,
+      "recall": 0.8846153846153846,
+      "f1-score": 0.8288288288288288,
+      "support": 52.0
+    },
+    "R2": {
+      "precision": 0.8867924528301887,
+      "recall": 0.831858407079646,
+      "f1-score": 0.8584474885844748,
+      "support": 113.0
+    },
+    "R3": {
+      "precision": 0.8064516129032258,
+      "recall": 0.8064516129032258,
+      "f1-score": 0.8064516129032258,
+      "support": 31.0
+    },
+    "accuracy": 0.8418367346938775,
+    "macro avg": {
+      "precision": 0.8243016942275224,
+      "recall": 0.8409751348660853,
+      "f1-score": 0.8312426434388431,
+      "support": 196.0
+    },
+    "weighted avg": {
+      "precision": 0.8456628574039144,
+      "recall": 0.8418367346938775,
+      "f1-score": 0.8423656393323712,
+      "support": 196.0
+    }
+  },
+  "psf_ouro_preto": {
+    "equipes_fixo_continuo": 18.67,
+    "equipes_fixo_teto": 19,
+    "equipes_mlp_continuo": 22.36,
+    "equipes_mlp_teto": 23,
+    "incremento_pct": 19.8,
+    "distritos": [
+      {
+        "NM_DIST": "Ouro Preto",
+        "Setores": 91,
+        "Populacao": 41506,
+        "R1": 40,
+        "R2": 46,
+        "R3": 5,
+        "Equipes_PNAB": 11.9,
+        "Equipes_Fixo_4k": 10.38
+      },
+      {
+        "NM_DIST": "Cachoeira do Campo",
+        "Setores": 26,
+        "Populacao": 12035,
+        "R1": 11,
+        "R2": 14,
+        "R3": 1,
+        "Equipes_PNAB": 3.47,
+        "Equipes_Fixo_4k": 3.01
+      },
+      {
+        "NM_DIST": "Amarantina",
+        "Setores": 14,
+        "Populacao": 4874,
+        "R1": 1,
+        "R2": 12,
+        "R3": 1,
+        "Equipes_PNAB": 1.52,
+        "Equipes_Fixo_4k": 1.22
+      },
+      {
+        "NM_DIST": "Antônio Pereira",
+        "Setores": 9,
+        "Populacao": 4710,
+        "R1": 3,
+        "R2": 6,
+        "R3": 0,
+        "Equipes_PNAB": 1.44,
+        "Equipes_Fixo_4k": 1.18
+      },
+      {
+        "NM_DIST": "Santa Rita de Ouro Preto",
+        "Setores": 16,
+        "Populacao": 3511,
+        "R1": 0,
+        "R2": 4,
+        "R3": 12,
+        "Equipes_PNAB": 1.34,
+        "Equipes_Fixo_4k": 0.88
+      },
+      {
+        "NM_DIST": "Santo Antônio do Leite",
+        "Setores": 9,
+        "Populacao": 1817,
+        "R1": 2,
+        "R2": 7,
+        "R3": 0,
+        "Equipes_PNAB": 0.54,
+        "Equipes_Fixo_4k": 0.45
+      },
+      {
+        "NM_DIST": "Glaura",
+        "Setores": 10,
+        "Populacao": 1515,
+        "R1": 2,
+        "R2": 8,
+        "R3": 0,
+        "Equipes_PNAB": 0.45,
+        "Equipes_Fixo_4k": 0.38
+      },
+      {
+        "NM_DIST": "Rodrigo Silva",
+        "Setores": 2,
+        "Populacao": 1082,
+        "R1": 0,
+        "R2": 1,
+        "R3": 1,
+        "Equipes_PNAB": 0.37,
+        "Equipes_Fixo_4k": 0.27
+      },
+      {
+        "NM_DIST": "Lavras Novas",
+        "Setores": 4,
+        "Populacao": 1002,
+        "R1": 0,
+        "R2": 3,
+        "R3": 1,
+        "Equipes_PNAB": 0.36,
+        "Equipes_Fixo_4k": 0.25
+      },
+      {
+        "NM_DIST": "Santo Antônio do Salto",
+        "Setores": 4,
+        "Populacao": 916,
+        "R1": 0,
+        "R2": 1,
+        "R3": 3,
+        "Equipes_PNAB": 0.34,
+        "Equipes_Fixo_4k": 0.23
+      },
+      {
+        "NM_DIST": "São Bartolomeu",
+        "Setores": 5,
+        "Populacao": 754,
+        "R1": 0,
+        "R2": 2,
+        "R3": 3,
+        "Equipes_PNAB": 0.27,
+        "Equipes_Fixo_4k": 0.19
+      },
+      {
+        "NM_DIST": "Miguel Burnier",
+        "Setores": 4,
+        "Populacao": 643,
+        "R1": 0,
+        "R2": 1,
+        "R3": 3,
+        "Equipes_PNAB": 0.26,
+        "Equipes_Fixo_4k": 0.16
+      },
+      {
+        "NM_DIST": "Engenheiro Correia",
+        "Setores": 2,
+        "Populacao": 306,
+        "R1": 0,
+        "R2": 1,
+        "R3": 1,
+        "Equipes_PNAB": 0.1,
+        "Equipes_Fixo_4k": 0.08
+      }
+    ]
+  }
+}

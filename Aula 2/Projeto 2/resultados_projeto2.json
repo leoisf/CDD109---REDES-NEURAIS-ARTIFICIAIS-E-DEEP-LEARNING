@@ -1,0 +1,171 @@
+{
+  "balance": {
+    "n_c0": 762,
+    "pct_c0": 55.539358600583085,
+    "n_c1": 610,
+    "pct_c1": 44.460641399416915,
+    "total": 1372
+  },
+  "stats_data": [
+    {
+      "feature": "Variância",
+      "raw_name": "variance",
+      "mean_c0": 2.2766860052493447,
+      "std_c0": 2.018022673047336,
+      "mean_c1": -1.868442562786883,
+      "std_c1": 1.879640015242329
+    },
+    {
+      "feature": "Assimetria",
+      "raw_name": "skewness",
+      "mean_c0": 4.256627188342784,
+      "std_c0": 5.1354190549910355,
+      "mean_c1": -0.9935761245901634,
+      "std_c1": 5.400451700543675
+    },
+    {
+      "feature": "Curtose",
+      "raw_name": "curtosis",
+      "mean_c0": 0.7967179652099738,
+      "std_c0": 3.2377671780750013,
+      "mean_c1": 2.1482710088524617,
+      "std_c1": 5.257496205557093
+    },
+    {
+      "feature": "Entropia",
+      "raw_name": "entropy",
+      "mean_c0": -1.1476402762467195,
+      "std_c0": 2.1236820542787935,
+      "mean_c1": -1.2466407459016389,
+      "std_c1": 2.069285667230762
+    }
+  ],
+  "pearson": [
+    {
+      "col": "X1 (Variância)",
+      "r": -0.7248431424446061,
+      "p_value": 5.740965365473512e-224
+    },
+    {
+      "col": "X2 (Assimetria)",
+      "r": -0.44468775759659307,
+      "p_value": 1.3720511389357895e-67
+    },
+    {
+      "col": "X3 (Curtose)",
+      "r": 0.15588323600923001,
+      "p_value": 6.4655263048935e-09
+    },
+    {
+      "col": "X4 (Entropia)",
+      "r": -0.023423678954851614,
+      "p_value": 0.3859675716932598
+    }
+  ],
+  "exp_weights": [
+    {
+      "label": "Zeros (w=0, b=0)",
+      "acc": 98.54545454545455,
+      "epochs": 100,
+      "final_errors": 18
+    },
+    {
+      "label": "Pequenos Aleatórios [-0.01, 0.01]",
+      "acc": 98.18181818181819,
+      "epochs": 100,
+      "final_errors": 13
+    },
+    {
+      "label": "Grandes Aleatórios [-10.0, 10.0]",
+      "acc": 99.63636363636364,
+      "epochs": 100,
+      "final_errors": 11
+    },
+    {
+      "label": "Pesos Desfavoráveis Extremos ([50, -50, 50, -50], b=-50)",
+      "acc": 98.54545454545455,
+      "epochs": 100,
+      "final_errors": 13
+    }
+  ],
+  "exp_lr": [
+    {
+      "label": "Taxa Excessivamente Baixa (eta = 0.00001)",
+      "eta": 1e-05,
+      "acc": 99.63636363636364,
+      "epochs": 100,
+      "final_errors": 11
+    },
+    {
+      "label": "Taxa Pequena (eta = 0.001)",
+      "eta": 0.001,
+      "acc": 98.18181818181819,
+      "epochs": 100,
+      "final_errors": 15
+    },
+    {
+      "label": "Taxa Moderada Padrão (eta = 0.01)",
+      "eta": 0.01,
+      "acc": 98.18181818181819,
+      "epochs": 100,
+      "final_errors": 13
+    },
+    {
+      "label": "Taxa Alta (eta = 0.1)",
+      "eta": 0.1,
+      "acc": 98.54545454545455,
+      "epochs": 100,
+      "final_errors": 17
+    },
+    {
+      "label": "Taxa Excessivamente Alta (eta = 5.0)",
+      "eta": 5.0,
+      "acc": 98.54545454545455,
+      "epochs": 100,
+      "final_errors": 18
+    }
+  ],
+  "best": {
+    "acc": 98.18181818181819,
+    "cm": [
+      [
+        151,
+        2
+      ],
+      [
+        3,
+        119
+      ]
+    ],
+    "precision_c0": 98.05194805194806,
+    "recall_c0": 98.69281045751634,
+    "f1_c0": 98.37133550488599,
+    "precision_c1": 98.34710743801654,
+    "recall_c1": 97.54098360655738,
+    "f1_c1": 97.94238683127571,
+    "macro_f1": 98.15686116808085
+  },
+  "smote": {
+    "n_c0": 762,
+    "n_c1": 762,
+    "total": 1524,
+    "acc": 98.36065573770492,
+    "cm": [
+      [
+        148,
+        5
+      ],
+      [
+        0,
+        152
+      ]
+    ],
+    "precision_c0": 100.0,
+    "recall_c0": 96.73202614379085,
+    "f1_c0": 98.33887043189368,
+    "precision_c1": 96.81528662420382,
+    "recall_c1": 100.0,
+    "f1_c1": 98.38187702265373,
+    "macro_f1": 98.36037372727371
+  }
+}
