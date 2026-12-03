@@ -7,36 +7,45 @@
   "ouro_preto_bruto": 201,
   "ouro_preto_valido": 196,
   "ouro_preto_populacao": 74671,
+  "soma_pond_max": 9.487,
+  "escore_min": 3.746,
+  "escore_max": 11.538,
+  "escore_media": 7.406,
   "splits": {
     "train": 976,
     "val": 210,
     "test": 210
   },
+  "spatial_splits": {
+    "train_26mun": 1020,
+    "val_26mun": 180,
+    "test_op": 196
+  },
   "class_dist_global": {
-    "R1": 439,
-    "R2": 626,
-    "R3": 331
+    "R1": 421,
+    "R2": 640,
+    "R3": 335
   },
   "class_dist_op_real": {
-    "R1": 52,
-    "R2": 113,
-    "R3": 31
+    "R1": 45,
+    "R2": 118,
+    "R3": 33
   },
   "class_dist_op_pred": {
-    "R1": 59,
-    "R2": 106,
+    "R1": 58,
+    "R2": 107,
     "R3": 31
   },
   "class_weights": {
-    "0": 1.0597176981541803,
-    "1": 0.7427701674277016,
-    "2": 1.4083694083694083
+    "0": 1.1065759637188208,
+    "1": 0.7261904761904762,
+    "2": 1.3903133903133904
   },
   "eda_stats": [
     {
-      "Variável": "Renda per capita (R$)",
+      "Variável": "Renda per capita est. (R$)",
       "Média": 940.04,
-      "Desvio Padrão": 1292.03,
+      "DP": 1292.03,
       "Mediana": 780.21,
       "Mín": 196.43,
       "Máx": 45726.52,
@@ -47,7 +56,7 @@
     {
       "Variável": "Sem água de rede (%)",
       "Média": 27.69,
-      "Desvio Padrão": 39.51,
+      "DP": 39.51,
       "Mediana": 1.94,
       "Mín": 0.0,
       "Máx": 100.0,
@@ -58,7 +67,7 @@
     {
       "Variável": "Sem esgoto adequado (%)",
       "Média": 29.71,
-      "Desvio Padrão": 36.51,
+      "DP": 36.51,
       "Mediana": 9.11,
       "Mín": 0.0,
       "Máx": 100.0,
@@ -69,7 +78,7 @@
     {
       "Variável": "Sem coleta de lixo (%)",
       "Média": 12.67,
-      "Desvio Padrão": 25.14,
+      "DP": 25.14,
       "Mediana": 0.29,
       "Mín": 0.0,
       "Máx": 100.0,
@@ -80,7 +89,7 @@
     {
       "Variável": "Analfabetismo 15+ (%)",
       "Média": 5.57,
-      "Desvio Padrão": 5.12,
+      "DP": 5.12,
       "Mediana": 4.14,
       "Mín": 0.0,
       "Máx": 47.62,
@@ -91,7 +100,7 @@
     {
       "Variável": "Razão dependência (%)",
       "Média": 58.81,
-      "Desvio Padrão": 13.32,
+      "DP": 13.32,
       "Mediana": 56.63,
       "Mín": 24.0,
       "Máx": 158.33,
@@ -102,7 +111,7 @@
     {
       "Variável": "Chefia fem. monom. (%)",
       "Média": 13.44,
-      "Desvio Padrão": 5.54,
+      "DP": 5.54,
       "Mediana": 13.85,
       "Mín": 0.0,
       "Máx": 43.69,
@@ -111,9 +120,9 @@
       "Outliers (%)": 0.5
     },
     {
-      "Variável": "Moradores/domicílio",
+      "Variável": "Moradores/domicílio (proxy)",
       "Média": 2.79,
-      "Desvio Padrão": 0.29,
+      "DP": 0.29,
       "Mediana": 2.8,
       "Mín": 1.3,
       "Máx": 5.1,
@@ -123,332 +132,403 @@
     }
   ],
   "correlacoes_escore": {
-    "renda_per_capita": -0.2737,
-    "pct_sem_agua_rede": 0.6694,
-    "pct_sem_esgoto_adeq": 0.7314,
-    "pct_sem_coleta_lixo": 0.6119,
-    "taxa_analfabetismo_15m": 0.7128,
-    "razao_dependencia": 0.1998,
-    "pct_chefia_fem_monomarental": -0.0189,
-    "media_moradores_dom": 0.2471
+    "renda_per_capita": -0.26,
+    "pct_sem_agua_rede": 0.7161,
+    "pct_sem_esgoto_adeq": 0.7757,
+    "pct_sem_coleta_lixo": 0.6434,
+    "taxa_analfabetismo_15m": 0.7242,
+    "razao_dependencia": 0.2308,
+    "pct_chefia_fem_monomarental": -0.0618,
+    "media_moradores_dom": 0.2254
   },
   "val_comparison": [
     {
-      "Modelo": "Dummy (Classe Majoritária)",
-      "Acurácia": 0.44761904761904764,
-      "Macro F1": 0.20614035087719298,
-      "Recall R3": 0.0,
-      "CM": [
-        [
-          0,
-          66,
-          0
-        ],
-        [
-          0,
-          94,
-          0
-        ],
-        [
-          0,
-          50,
-          0
-        ]
-      ]
-    },
-    {
-      "Modelo": "Regressão Logística (Baseline)",
-      "Acurácia": 0.8238095238095238,
-      "Macro F1": 0.8268251314306946,
-      "Recall R3": 0.84,
-      "CM": [
-        [
-          55,
-          11,
-          0
-        ],
-        [
-          8,
-          76,
-          10
-        ],
-        [
-          0,
-          8,
-          42
-        ]
-      ]
-    },
-    {
       "Modelo": "MLP-A (Simples 32)",
-      "Acurácia": 0.8047619047619048,
-      "Macro F1": 0.8063978515727221,
-      "Recall R3": 0.78,
+      "Acurácia": 0.8476190476190476,
+      "Macro F1": 0.8495431417991955,
+      "Recall R3": 0.82,
       "CM": [
         [
-          54,
-          12,
+          56,
+          8,
           0
         ],
         [
-          8,
-          76,
-          10
+          9,
+          81,
+          6
         ],
         [
           0,
-          11,
-          39
+          9,
+          41
         ]
       ],
       "Parâmetros": 387,
-      "Épocas": 81,
-      "Val Loss Mín": 0.39858394861221313
+      "Melhor Época": 60,
+      "Épocas Executadas": 80,
+      "Val Loss Mín": 0.362784743309021
     },
     {
-      "Modelo": "MLP-B (Proposta 64-32 + CW)",
-      "Acurácia": 0.8,
-      "Macro F1": 0.8013777267508612,
-      "Recall R3": 0.8,
+      "Modelo": "MLP-B (64-32 + CW)",
+      "Acurácia": 0.8333333333333334,
+      "Macro F1": 0.833851208971749,
+      "Recall R3": 0.82,
       "CM": [
         [
-          58,
-          8,
+          60,
+          4,
           0
         ],
         [
-          10,
-          70,
-          14
+          11,
+          74,
+          11
         ],
         [
           0,
-          10,
-          40
+          9,
+          41
         ]
       ],
       "Parâmetros": 3139,
-      "Épocas": 42,
-      "Val Loss Mín": 0.4393617808818817
+      "Melhor Época": 25,
+      "Épocas Executadas": 45,
+      "Val Loss Mín": 0.40079089999198914
     },
     {
-      "Modelo": "MLP-C (Profunda 128-64-32 + L2)",
-      "Acurácia": 0.780952380952381,
-      "Macro F1": 0.7833979745744452,
-      "Recall R3": 0.78,
+      "Modelo": "MLP-C (128-64-32 + L2)",
+      "Acurácia": 0.8428571428571429,
+      "Macro F1": 0.8455764072240449,
+      "Recall R3": 0.86,
       "CM": [
         [
-          57,
-          9,
+          60,
+          4,
           0
         ],
         [
           13,
-          68,
-          13
+          74,
+          9
         ],
         [
           0,
-          11,
-          39
+          7,
+          43
         ]
       ],
       "Parâmetros": 12483,
-      "Épocas": 55,
-      "Val Loss Mín": 0.4524873197078705
+      "Melhor Época": 23,
+      "Épocas Executadas": 43,
+      "Val Loss Mín": 0.3913365304470062
     },
     {
-      "Modelo": "MLP-D (Proposta 64-32 + SMOTE)",
-      "Acurácia": 0.8047619047619048,
-      "Macro F1": 0.8081016250895924,
-      "Recall R3": 0.88,
+      "Modelo": "MLP-D (64-32 + SMOTE)",
+      "Acurácia": 0.8380952380952381,
+      "Macro F1": 0.8385263167369116,
+      "Recall R3": 0.82,
       "CM": [
         [
-          57,
-          9,
+          61,
+          3,
           0
         ],
         [
-          8,
-          68,
-          18
+          12,
+          74,
+          10
         ],
         [
           0,
-          6,
-          44
+          9,
+          41
         ]
       ],
       "Parâmetros": 3139,
-      "Épocas": 36,
-      "Val Loss Mín": 0.46808454394340515
+      "Melhor Época": 11,
+      "Épocas Executadas": 31,
+      "Val Loss Mín": 0.40084922313690186
     }
   ],
-  "best_mlp_name": "MLP-D (Proposta 64-32 + SMOTE)",
-  "best_epoch": 16,
-  "test_eval_loss": 0.3921,
-  "test_eval_acc": 0.8381,
+  "best_mlp_name": "MLP-C (128-64-32 + L2)",
+  "best_epoch": 23,
+  "stop_epoch": 43,
+  "test_eval_loss": 0.3327,
+  "test_eval_acc": 0.8619,
   "test_metrics": {
-    "Modelo": "MLP-D (Proposta 64-32 + SMOTE) (TESTE)",
-    "Acurácia": 0.8380952380952381,
-    "Macro F1": 0.8410934744268078,
-    "Recall R3": 0.88,
+    "Modelo": "MLP-C (128-64-32 + L2) (Teste)",
+    "Acurácia": 0.861904761904762,
+    "Macro F1": 0.8675130304553024,
+    "Recall R3": 0.9607843137254902,
     "CM": [
       [
-        59,
-        7,
-        0
-      ],
-      [
-        10,
-        73,
-        11
-      ],
-      [
-        0,
-        6,
-        44
-      ]
-    ]
-  },
-  "test_report": {
-    "R1": {
-      "precision": 0.855072463768116,
-      "recall": 0.8939393939393939,
-      "f1-score": 0.8740740740740741,
-      "support": 66.0
-    },
-    "R2": {
-      "precision": 0.8488372093023255,
-      "recall": 0.776595744680851,
-      "f1-score": 0.8111111111111111,
-      "support": 94.0
-    },
-    "R3": {
-      "precision": 0.8,
-      "recall": 0.88,
-      "f1-score": 0.8380952380952381,
-      "support": 50.0
-    },
-    "accuracy": 0.8380952380952381,
-    "macro avg": {
-      "precision": 0.8346365576901471,
-      "recall": 0.8501783795400817,
-      "f1-score": 0.8410934744268078,
-      "support": 210.0
-    },
-    "weighted avg": {
-      "precision": 0.8391689537291155,
-      "recall": 0.8380952380952381,
-      "f1-score": 0.8373242630385488,
-      "support": 210.0
-    }
-  },
-  "lr_test_metrics": {
-    "Modelo": "Regressão Logística (TESTE)",
-    "Acurácia": 0.8666666666666667,
-    "Macro F1": 0.8689893594084096,
-    "Recall R3": 0.9,
-    "CM": [
-      [
-        60,
-        6,
-        0
-      ],
-      [
-        9,
-        77,
-        8
-      ],
-      [
-        1,
-        4,
-        45
-      ]
-    ]
-  },
-  "spatial_op_metrics": {
-    "Modelo": "MLP Validação Espacial (Ouro Preto)",
-    "Acurácia": 0.8418367346938775,
-    "Macro F1": 0.8312426434388431,
-    "Recall R3": 0.8064516129032258,
-    "CM": [
-      [
-        46,
+        57,
         6,
         0
       ],
       [
         13,
-        94,
+        75,
+        8
+      ],
+      [
+        0,
+        2,
+        49
+      ]
+    ]
+  },
+  "test_report": {
+    "R1": {
+      "precision": 0.8142857142857143,
+      "recall": 0.9047619047619048,
+      "f1-score": 0.8571428571428571,
+      "support": 63.0
+    },
+    "R2": {
+      "precision": 0.9036144578313253,
+      "recall": 0.78125,
+      "f1-score": 0.8379888268156425,
+      "support": 96.0
+    },
+    "R3": {
+      "precision": 0.8596491228070176,
+      "recall": 0.9607843137254902,
+      "f1-score": 0.9074074074074074,
+      "support": 51.0
+    },
+    "accuracy": 0.861904761904762,
+    "macro avg": {
+      "precision": 0.859183098308019,
+      "recall": 0.882265406162465,
+      "f1-score": 0.8675130304553024,
+      "support": 210.0
+    },
+    "weighted avg": {
+      "precision": 0.8661385391188816,
+      "recall": 0.861904761904762,
+      "f1-score": 0.8605938340575212,
+      "support": 210.0
+    }
+  },
+  "spatial_val_comparison": [
+    {
+      "Modelo": "MLP-A (Simples 32)",
+      "Acurácia": 0.8277777777777777,
+      "Macro F1": 0.8311531816172755,
+      "Recall R3": 0.8222222222222222,
+      "CM": [
+        [
+          47,
+          10,
+          0
+        ],
+        [
+          6,
+          65,
+          7
+        ],
+        [
+          0,
+          8,
+          37
+        ]
+      ],
+      "Melhor Época": 57,
+      "Épocas Executadas": 77
+    },
+    {
+      "Modelo": "MLP-B (64-32 + CW)",
+      "Acurácia": 0.8666666666666667,
+      "Macro F1": 0.8714148391567748,
+      "Recall R3": 0.9333333333333333,
+      "CM": [
+        [
+          48,
+          9,
+          0
+        ],
+        [
+          6,
+          66,
+          6
+        ],
+        [
+          0,
+          3,
+          42
+        ]
+      ],
+      "Melhor Época": 53,
+      "Épocas Executadas": 73
+    },
+    {
+      "Modelo": "MLP-C (128-64-32 + L2)",
+      "Acurácia": 0.8555555555555555,
+      "Macro F1": 0.8592743102133144,
+      "Recall R3": 0.8888888888888888,
+      "CM": [
+        [
+          51,
+          6,
+          0
+        ],
+        [
+          8,
+          63,
+          7
+        ],
+        [
+          0,
+          5,
+          40
+        ]
+      ],
+      "Melhor Época": 23,
+      "Épocas Executadas": 43
+    },
+    {
+      "Modelo": "MLP-D (64-32 + SMOTE)",
+      "Acurácia": 0.8388888888888889,
+      "Macro F1": 0.8447542697804113,
+      "Recall R3": 0.9333333333333333,
+      "CM": [
+        [
+          48,
+          9,
+          0
+        ],
+        [
+          9,
+          61,
+          8
+        ],
+        [
+          0,
+          3,
+          42
+        ]
+      ],
+      "Melhor Época": 14,
+      "Épocas Executadas": 34
+    }
+  ],
+  "best_spatial_mlp_name": "MLP-B (64-32 + CW)",
+  "best_spatial_val": {
+    "Modelo": "MLP-B (64-32 + CW)",
+    "Acurácia": 0.8666666666666667,
+    "Macro F1": 0.8714148391567748,
+    "Recall R3": 0.9333333333333333,
+    "CM": [
+      [
+        48,
+        9,
+        0
+      ],
+      [
+        6,
+        66,
         6
       ],
       [
         0,
-        6,
+        3,
+        42
+      ]
+    ],
+    "Melhor Época": 53,
+    "Épocas Executadas": 73
+  },
+  "spatial_op_metrics": {
+    "Modelo": "MLP-B (64-32 + CW) — Ouro Preto (Teste Espacial)",
+    "Acurácia": 0.7908163265306123,
+    "Macro F1": 0.7789639518158936,
+    "Recall R3": 0.7575757575757576,
+    "CM": [
+      [
+        38,
+        7,
+        0
+      ],
+      [
+        20,
+        92,
+        6
+      ],
+      [
+        0,
+        8,
         25
       ]
     ]
   },
   "spatial_op_report": {
     "R1": {
-      "precision": 0.7796610169491526,
-      "recall": 0.8846153846153846,
-      "f1-score": 0.8288288288288288,
-      "support": 52.0
+      "precision": 0.6551724137931034,
+      "recall": 0.8444444444444444,
+      "f1-score": 0.7378640776699029,
+      "support": 45.0
     },
     "R2": {
-      "precision": 0.8867924528301887,
-      "recall": 0.831858407079646,
-      "f1-score": 0.8584474885844748,
-      "support": 113.0
+      "precision": 0.8598130841121495,
+      "recall": 0.7796610169491526,
+      "f1-score": 0.8177777777777778,
+      "support": 118.0
     },
     "R3": {
       "precision": 0.8064516129032258,
-      "recall": 0.8064516129032258,
-      "f1-score": 0.8064516129032258,
-      "support": 31.0
+      "recall": 0.7575757575757576,
+      "f1-score": 0.78125,
+      "support": 33.0
     },
-    "accuracy": 0.8418367346938775,
+    "accuracy": 0.7908163265306123,
     "macro avg": {
-      "precision": 0.8243016942275224,
-      "recall": 0.8409751348660853,
-      "f1-score": 0.8312426434388431,
+      "precision": 0.7738123702694928,
+      "recall": 0.7938937396564515,
+      "f1-score": 0.7789639518158936,
       "support": 196.0
     },
     "weighted avg": {
-      "precision": 0.8456628574039144,
-      "recall": 0.8418367346938775,
-      "f1-score": 0.8423656393323712,
+      "precision": 0.8038449274067844,
+      "recall": 0.7908163265306123,
+      "f1-score": 0.7932801595557317,
       "support": 196.0
     }
   },
   "psf_ouro_preto": {
-    "equipes_fixo_continuo": 18.67,
-    "equipes_fixo_teto": 19,
-    "equipes_mlp_continuo": 22.36,
-    "equipes_mlp_teto": 23,
-    "incremento_pct": 19.8,
+    "equipes_fixo_4k_cont": 18.67,
+    "equipes_fixo_4k_teto": 19,
+    "equipes_estudo_cont": 22.27,
+    "equipes_estudo_teto": 23,
+    "incremento_estudo_pct": 19.3,
+    "equipes_fixo_35k_cont": 21.33,
+    "equipes_fixo_35k_teto": 22,
+    "equipes_cen2_cont": 25.86,
+    "equipes_cen2_teto": 26,
+    "incremento_cen2_pct": 21.2,
     "distritos": [
       {
         "NM_DIST": "Ouro Preto",
         "Setores": 91,
         "Populacao": 41506,
-        "R1": 40,
-        "R2": 46,
+        "R1": 41,
+        "R2": 45,
         "R3": 5,
-        "Equipes_PNAB": 11.9,
-        "Equipes_Fixo_4k": 10.38
+        "Eq_Cenario1": 11.84,
+        "Eq_Cenario2": 13.69,
+        "Eq_Fixo_4k": 10.38
       },
       {
         "NM_DIST": "Cachoeira do Campo",
         "Setores": 26,
         "Populacao": 12035,
-        "R1": 11,
-        "R2": 14,
+        "R1": 9,
+        "R2": 16,
         "R3": 1,
-        "Equipes_PNAB": 3.47,
-        "Equipes_Fixo_4k": 3.01
+        "Eq_Cenario1": 3.51,
+        "Eq_Cenario2": 4.06,
+        "Eq_Fixo_4k": 3.01
       },
       {
         "NM_DIST": "Amarantina",
@@ -457,18 +537,20 @@
         "R1": 1,
         "R2": 12,
         "R3": 1,
-        "Equipes_PNAB": 1.52,
-        "Equipes_Fixo_4k": 1.22
+        "Eq_Cenario1": 1.52,
+        "Eq_Cenario2": 1.77,
+        "Eq_Fixo_4k": 1.22
       },
       {
         "NM_DIST": "Antônio Pereira",
         "Setores": 9,
         "Populacao": 4710,
-        "R1": 3,
-        "R2": 6,
+        "R1": 4,
+        "R2": 5,
         "R3": 0,
-        "Equipes_PNAB": 1.44,
-        "Equipes_Fixo_4k": 1.18
+        "Eq_Cenario1": 1.4,
+        "Eq_Cenario2": 1.62,
+        "Eq_Fixo_4k": 1.18
       },
       {
         "NM_DIST": "Santa Rita de Ouro Preto",
@@ -477,28 +559,31 @@
         "R1": 0,
         "R2": 4,
         "R3": 12,
-        "Equipes_PNAB": 1.34,
-        "Equipes_Fixo_4k": 0.88
+        "Eq_Cenario1": 1.34,
+        "Eq_Cenario2": 1.59,
+        "Eq_Fixo_4k": 0.88
       },
       {
         "NM_DIST": "Santo Antônio do Leite",
         "Setores": 9,
         "Populacao": 1817,
-        "R1": 2,
-        "R2": 7,
+        "R1": 1,
+        "R2": 8,
         "R3": 0,
-        "Equipes_PNAB": 0.54,
-        "Equipes_Fixo_4k": 0.45
+        "Eq_Cenario1": 0.55,
+        "Eq_Cenario2": 0.64,
+        "Eq_Fixo_4k": 0.45
       },
       {
         "NM_DIST": "Glaura",
         "Setores": 10,
         "Populacao": 1515,
         "R1": 2,
-        "R2": 8,
-        "R3": 0,
-        "Equipes_PNAB": 0.45,
-        "Equipes_Fixo_4k": 0.38
+        "R2": 7,
+        "R3": 1,
+        "Eq_Cenario1": 0.46,
+        "Eq_Cenario2": 0.53,
+        "Eq_Fixo_4k": 0.38
       },
       {
         "NM_DIST": "Rodrigo Silva",
@@ -507,18 +592,20 @@
         "R1": 0,
         "R2": 1,
         "R3": 1,
-        "Equipes_PNAB": 0.37,
-        "Equipes_Fixo_4k": 0.27
+        "Eq_Cenario1": 0.37,
+        "Eq_Cenario2": 0.44,
+        "Eq_Fixo_4k": 0.27
       },
       {
         "NM_DIST": "Lavras Novas",
         "Setores": 4,
         "Populacao": 1002,
         "R1": 0,
-        "R2": 3,
-        "R3": 1,
-        "Equipes_PNAB": 0.36,
-        "Equipes_Fixo_4k": 0.25
+        "R2": 4,
+        "R3": 0,
+        "Eq_Cenario1": 0.31,
+        "Eq_Cenario2": 0.36,
+        "Eq_Fixo_4k": 0.25
       },
       {
         "NM_DIST": "Santo Antônio do Salto",
@@ -527,8 +614,9 @@
         "R1": 0,
         "R2": 1,
         "R3": 3,
-        "Equipes_PNAB": 0.34,
-        "Equipes_Fixo_4k": 0.23
+        "Eq_Cenario1": 0.34,
+        "Eq_Cenario2": 0.41,
+        "Eq_Fixo_4k": 0.23
       },
       {
         "NM_DIST": "São Bartolomeu",
@@ -537,8 +625,9 @@
         "R1": 0,
         "R2": 2,
         "R3": 3,
-        "Equipes_PNAB": 0.27,
-        "Equipes_Fixo_4k": 0.19
+        "Eq_Cenario1": 0.27,
+        "Eq_Cenario2": 0.31,
+        "Eq_Fixo_4k": 0.19
       },
       {
         "NM_DIST": "Miguel Burnier",
@@ -547,8 +636,9 @@
         "R1": 0,
         "R2": 1,
         "R3": 3,
-        "Equipes_PNAB": 0.26,
-        "Equipes_Fixo_4k": 0.16
+        "Eq_Cenario1": 0.26,
+        "Eq_Cenario2": 0.3,
+        "Eq_Fixo_4k": 0.16
       },
       {
         "NM_DIST": "Engenheiro Correia",
@@ -557,8 +647,9 @@
         "R1": 0,
         "R2": 1,
         "R3": 1,
-        "Equipes_PNAB": 0.1,
-        "Equipes_Fixo_4k": 0.08
+        "Eq_Cenario1": 0.1,
+        "Eq_Cenario2": 0.12,
+        "Eq_Fixo_4k": 0.08
       }
     ]
   }

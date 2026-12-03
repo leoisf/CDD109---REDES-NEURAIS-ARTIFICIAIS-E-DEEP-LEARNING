@@ -36,3 +36,13 @@ wheels/
 # OS
 .DS_Store
 Thumbs.db
+
+# Virtual environments & local caches
+.venv/
+.venv-1/
+.keras_cache/
+scratch/
+
+# Office temp lock files
+~$*
+*.tmp

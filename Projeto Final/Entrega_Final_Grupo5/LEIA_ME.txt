@@ -1,0 +1,16 @@
+PROJETO FINAL — CDD109: REDES NEURAIS ARTIFICIAIS E DEEP LEARNING (UFOP / ICEA)
+Grupo 5: Eduardo Alexandre Sobreira, Guilherme Passos Weidig e Leonardo Isaac Silva Flores
+Professora: Profa. Dra. Sarah Negreiros de Carvalho Leite
+
+CONTEÚDO DESTE PACOTE DE ENTREGA:
+1. Grupo5 - Relatorio Projeto Final - CDD109.pdf (e .docx) — Relatório técnico final (4 páginas, limite máx. 5 páginas)
+2. Grupo5_Projeto_Final_CDD109.ipynb — Código completo comentado e pré-executado (8 células, somente algoritmos/técnicas da disciplina: 4 arquiteturas MLP)
+3. Grupo5 - Apresentacao Projeto Final - CDD109.pdf (e .pptx) — Apresentação oral oficial (13 slides, identidade visual UFOP/ICEA, ordem ETL -> EDA -> Pré-processamento -> MLP)
+4. Grupo5 - Roteiro Video Apresentacao - CDD109.docx (e .md) — Roteiro de gravação de vídeo calibrado para <= 10 minutos (~9min40s), com glossário de siglas (inglês/português), tempos por slide e explicação detalhada da MLP-C e suas variações
+5. dados/setores_brutos_rgi_mg_censo2022.csv — Base consolidada do IBGE Censo 2022 (2 RGIs / 27 municípios, 1.427 setores)
+6. dados/dataset_vulnerabilidade_censo2022_limpo.csv — Base limpa resultante (1.396 setores válidos)
+7. dados/ouro_preto_inferencia_psf.csv — Resultado da inferência espacial independente em Ouro Preto (196 setores)
+8. dados/PlanificaSUS_Escala_Coelho_Savassi.pdf — Referência metodológica da Escala de Coelho-Savassi (PlanificaSUS)
+
+REEXECUÇÃO DO NOTEBOOK:
+Basta abrir 'Grupo5_Projeto_Final_CDD109.ipynb' mantendo a subpasta 'dados/' no mesmo diretório (Jupyter local ou Google Colab).
